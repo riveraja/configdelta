@@ -70,6 +70,13 @@
   "server_version": "10.11.2-MariaDB-1:10.11.2+maria~ubu2204"
  },
  {
+  "file": "mariadb-10.11.20.json",
+  "vendor": "mariadb",
+  "version": "10.11.20",
+  "series": "10.11",
+  "server_version": "10.11.20-MariaDB-ubu2204"
+ },
+ {
   "file": "mariadb-10.11.3.json",
   "vendor": "mariadb",
   "version": "10.11.3",
@@ -147,6 +154,13 @@
   "server_version": "11.4.13-MariaDB-ubu2404"
  },
  {
+  "file": "mariadb-11.4.14.json",
+  "vendor": "mariadb",
+  "version": "11.4.14",
+  "series": "11.4",
+  "server_version": "11.4.14-MariaDB-ubu2404"
+ },
+ {
   "file": "mariadb-11.4.2.json",
   "vendor": "mariadb",
   "version": "11.4.2",
@@ -194,6 +208,13 @@
   "version": "11.4.9",
   "series": "11.4",
   "server_version": "11.4.9-MariaDB-ubu2404"
+ },
+ {
+  "file": "mariadb-11.8.10.json",
+  "vendor": "mariadb",
+  "version": "11.8.10",
+  "series": "11.8",
+  "server_version": "11.8.10-MariaDB-ubu2404"
  },
  {
   "file": "mariadb-11.8.2.json",
@@ -287,10 +308,24 @@
   "server_version": "12.3.3-MariaDB-ubu2404"
  },
  {
+  "file": "mariadb-12.3.4.json",
+  "vendor": "mariadb",
+  "version": "12.3.4",
+  "series": "12.3",
+  "server_version": "12.3.4-MariaDB-ubu2404"
+ },
+ {
   "file": "mariadb-13.0.2.json",
   "vendor": "mariadb",
   "version": "13.0.2",
   "series": "13.0",
   "server_version": "13.0.2-MariaDB-ubu2604"
+ },
+ {
+  "file": "mariadb-13.1.2.json",
+  "vendor": "mariadb",
+  "version": "13.1.2",
+  "series": "13.1",
+  "server_version": "13.1.2-MariaDB-ubu2604"
  }
 ]
