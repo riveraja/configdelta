@@ -698,5 +698,12 @@
   "version": "9.7.2-3",
   "series": "9.7",
   "server_version": "9.7.2-3"
+ },
+ {
+  "file": "percona-9.7.4-4.json",
+  "vendor": "percona",
+  "version": "9.7.4-4",
+  "series": "9.7",
+  "server_version": "9.7.4-4"
  }
 ]
