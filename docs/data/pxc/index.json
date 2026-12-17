@@ -77,6 +77,13 @@
   "server_version": "8.4.11-12.1"
  },
  {
+  "file": "percona-8.4.13-13.1.json",
+  "vendor": "percona",
+  "version": "8.4.13-13.1",
+  "series": "8.4",
+  "server_version": "8.4.13-13.1"
+ },
+ {
   "file": "percona-8.4.2-2.1.json",
   "vendor": "percona",
   "version": "8.4.2-2.1",
