@@ -89,7 +89,7 @@
  "variables": {
   "pxc_encrypt_cluster_traffic": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "PXC cluster traffic SSL auto-configuration (Defaults to on; use --skip-pxc-encrypt-cluster-traffic to disable.)",
    "scope": "global"
@@ -117,7 +117,7 @@
   },
   "wsrep_applier_fk_checks": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Should applier thread do foreign key constraint checks (Defaults to on; use --skip-wsrep-applier-FK-checks to disable.)",
    "orig": "wsrep_applier_FK_checks",
@@ -132,7 +132,7 @@
   },
   "wsrep_applier_uk_checks": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Should applier thread do secondary index uniqueness chesks",
    "orig": "wsrep_applier_UK_checks",
@@ -140,7 +140,7 @@
   },
   "wsrep_auto_increment_control": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "To automatically control the assignment of autoincrement variables (Defaults to on; use --skip-wsrep-auto-increment-control to disable.)",
    "scope": "global"
@@ -154,7 +154,7 @@
   },
   "wsrep_certify_nonpk": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Certify tables with no primary key (Defaults to on; use --skip-wsrep-certify-nonPK to disable.)",
    "orig": "wsrep_certify_nonPK",
@@ -197,7 +197,7 @@
   },
   "wsrep_desync": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "To desynchronize the node from the cluster",
    "scope": "global"
@@ -211,7 +211,7 @@
   },
   "wsrep_dirty_reads": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Allow reads from a node is not in primary component",
    "scope": "global"
@@ -239,7 +239,7 @@
   },
   "wsrep_load_data_splitting": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@wsrep_load_data_splitting' is deprecated and will be removed in a future release.",
    "desc": "To commit LOAD DATA transaction after every 10K rows inserted (deprecated)",
@@ -247,7 +247,7 @@
   },
   "wsrep_log_conflicts": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "To log multi-master conflicts",
    "scope": "global"
@@ -955,7 +955,7 @@
   },
   "wsrep_recover": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Recover database state after crash and exit",
    "scope": "global"
@@ -969,14 +969,14 @@
   },
   "wsrep_replicate_myisam": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "To enable myisam replication",
    "scope": "global"
   },
   "wsrep_restart_replica": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Should MySQL replica be restarted automatically, when node joins back to cluster",
    "scope": "global"
@@ -1020,7 +1020,7 @@
   },
   "wsrep_sst_donor_rejects_queries": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Reject client queries when donating state snapshot transfer",
    "scope": "global"
@@ -1069,7 +1069,7 @@
   },
   "wsrep_use_async_monitor": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Use Async Monitors to avoid deadlock of replicated transactions in a multi-threaded replica. Deadlock is possible when the PXC replica tries to commit the replicated transactions in galera in a different order than its order in the relay log. Use 'wsrep_use_async_monitor' to avoid such deadlocks.This variable is only allowed to be changed through command line. (Defaults to on; use --skip-wsrep-use-async-monitor to disable.)",
    "scope": "global"

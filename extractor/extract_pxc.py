@@ -19,7 +19,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract import HOSTNAME, parse_help, scrub, sh  # noqa: E402
+from extract import HOSTNAME, onoff, parse_help, scrub, sh  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "docs" / "data" / "pxc"
 IMAGE = "percona/percona-xtradb-cluster:{v}"
@@ -135,7 +135,7 @@ def extract(vendor, version, image):
                 }
             continue
         entry = {
-            "default": scrub(values.get(key, glob[n])),
+            "default": onoff(scrub(values.get(key, glob[n]))),
             "default_source": "derived" if key in DERIVED else "help",  # empty defaults are absent from the --help table
             "scope": "global",
             "cmdline_option": key in opts,

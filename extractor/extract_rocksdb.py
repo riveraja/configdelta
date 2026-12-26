@@ -18,7 +18,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract import HOSTNAME, parse_help, scrub, sh  # noqa: E402
+from extract import HOSTNAME, onoff, parse_help, scrub, sh  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "docs" / "data" / "rocksdb"
 IMAGE = "percona/percona-server:{v}"
@@ -98,7 +98,7 @@ def extract(vendor, version, image):
     for n in sorted(glob):
         o = opts.get(n, {})
         entry = {
-            "default": scrub(values.get(n, glob[n])),
+            "default": onoff(scrub(values.get(n, glob[n]))),
             "default_source": "help" if n in values else "runtime",
             "scope": "global",
             "cmdline_option": n in opts,

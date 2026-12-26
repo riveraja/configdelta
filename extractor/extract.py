@@ -42,6 +42,14 @@ IMAGES = {
 }
 
 
+# `mysqld --help` prints booleans as TRUE/FALSE; the server and the manual use ON/OFF.
+BOOLEANS = {"TRUE": "ON", "FALSE": "OFF", "off": "OFF"}
+
+
+def onoff(value):
+    return BOOLEANS.get(value, value)
+
+
 def sh(*args, check=True, input=None):
     r = subprocess.run(args, capture_output=True, text=True, input=input)
     if check and r.returncode != 0:
@@ -183,7 +191,7 @@ def extract(vendor, version, image):
             continue  # stray words from the --help footer, not a variable or option
         o = opts.get(n, {})
         entry = {
-            "default": scrub(values.get(n, glob.get(n))),
+            "default": onoff(scrub(values.get(n, glob.get(n)))),
             "default_source": default_source(n, n in values),
             "scope": ("both" if n in sess else "global") if n in glob else None,
             "cmdline_option": n in opts,

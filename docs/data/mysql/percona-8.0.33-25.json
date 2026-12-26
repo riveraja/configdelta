@@ -377,7 +377,7 @@
   },
   "activate_all_roles_on_login": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Automatically set all granted roles as active after the user has authenticated successfully.",
    "max": null,
@@ -404,7 +404,7 @@
   },
   "admin_ssl": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable SSL for admin interface (automatically enabled with other flags). (Defaults to on; use --skip-admin-ssl to disable.)",
    "option_only": true,
@@ -493,7 +493,7 @@
   },
   "allow_suspicious_udfs": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Allows use of UDFs consisting of only one symbol xxx() without corresponding xxx_init() or xxx_deinit(). That also means that one can load any function from any library, for example exit() from libc.so",
    "option_only": true,
@@ -518,7 +518,7 @@
   },
   "auto_generate_certs": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Auto generate SSL certificates at server startup if --ssl is set to ON and none of the other SSL system variables are specified and certificate/key files are not present in data directory. (Defaults to on; use --skip-auto-generate-certs to disable.)",
    "max": null,
@@ -545,7 +545,7 @@
   },
   "autocommit": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Set default value for autocommit (0 or 1) (Defaults to on; use --skip-autocommit to disable.)",
    "max": null,
@@ -554,7 +554,7 @@
   },
   "automatic_sp_privileges": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Creating and dropping stored procedures alters ACLs (Defaults to on; use --skip-automatic-sp-privileges to disable.)",
    "max": null,
@@ -563,7 +563,7 @@
   },
   "avoid_temporal_upgrade": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@avoid_temporal_upgrade' is deprecated and will be removed in a future release.",
    "desc": "When this option is enabled, the pre-5.6.4 temporal types are not upgraded to the new format for ALTER TABLE requests ADD/CHANGE/MODIFY COLUMN, ADD INDEX or FORCE operation. This variable is deprecated and will be removed in a future release.",
@@ -591,7 +591,7 @@
   },
   "big_tables": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Allow big result sets by saving all temporary sets on file (Solves most 'table full' errors)",
    "max": null,
@@ -627,7 +627,7 @@
   },
   "binlog_ddl_skip_rewrite": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Without server rewrite, DDL queries will be logged with comments.",
    "max": null,
@@ -636,7 +636,7 @@
   },
   "binlog_direct_non_transactional_updates": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Causes updates to non-transactional engines using statement format to be written directly to binary log, after executing them and before committing the transaction. Before using this option make sure that there are no dependencies between transactional and non-transactional tables such as in the statement INSERT INTO t_myisam SELECT * FROM t_innodb; otherwise, replicas may diverge.",
    "max": null,
@@ -645,7 +645,7 @@
   },
   "binlog_encryption": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable/disable binary and relay logs encryption.",
    "max": null,
@@ -663,7 +663,7 @@
   },
   "binlog_expire_logs_auto_purge": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Controls whether the server shall automatically purge binary log files or not. If this variable is set to FALSE then the server will not purge binary log files automatically. (Defaults to on; use --skip-binlog-expire-logs-auto-purge to disable.)",
    "max": null,
@@ -708,7 +708,7 @@
   },
   "binlog_gtid_simple_recovery": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "If this option is enabled, the server does not open more than two binary logs when initializing GTID_PURGED and GTID_EXECUTED, either during server restart or when binary logs are being purged. Enabling this option is useful when the server has already generated many binary logs without GTID events (e.g., having GTID_MODE = OFF). Note: If this option is enabled, GLOBAL.GTID_EXECUTED and GLOBAL.GTID_PURGED may be initialized wrongly in two cases: (1) All binary logs were generated by MySQL 5.7.5 or older, and GTID_MODE was ON for some binary logs but OFF for the newest binary log. (2) The oldest existing binary log was generated by MySQL 5.7.5 or older, and SET GTID_PURGED was issued after the oldest binary log was generated. If a wrong set is computed in one of case (1) or case (2), it will remain wrong even if the server is later restarted with this option disabled. (Defaults to on; use --skip-binlog-gtid-simple-recovery to disable.)",
    "max": null,
@@ -727,7 +727,7 @@
   },
   "binlog_order_commits": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Issue internal commit calls in the same order as transactions are written to the binary log. Default is to order commits. (Defaults to on; use --skip-binlog-order-commits to disable.)",
    "max": null,
@@ -736,7 +736,7 @@
   },
   "binlog_rotate_encryption_master_key_at_startup": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Force binlog encryption master key rotation at startup",
    "max": null,
@@ -781,7 +781,7 @@
   },
   "binlog_rows_query_log_events": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Allow writing of Rows_query_log events into binary log.",
    "max": null,
@@ -790,7 +790,7 @@
   },
   "binlog_skip_flush_commands": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "If set to TRUE, FLUSH <XXX> commands will not be be written to the binary log",
    "max": null,
@@ -817,7 +817,7 @@
   },
   "binlog_transaction_compression": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Whether to compress transactions or not. Transactions are compressed using the ZSTD compression algorythm.",
    "max": null,
@@ -906,7 +906,7 @@
   },
   "caching_sha2_password_auto_generate_rsa_keys": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Auto generate RSA keys at server startup if corresponding system variables are not specified and key files are not present at the default location. (Defaults to on; use --skip-caching-sha2-password-auto-generate-rsa-keys to disable.)",
    "max": null,
@@ -951,7 +951,7 @@
   },
   "character_set_client_handshake": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Don't ignore client side character set value sent during handshake. (Defaults to on; use --skip-character-set-client-handshake to disable.)",
    "option_only": true,
@@ -1022,7 +1022,7 @@
   },
   "check_proxy_users": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "If set to FALSE (the default), then proxy user identity will not be mapped for authentication plugins which support mapping from grant tables.  When set to TRUE, users associated with authentication plugins which signal proxy user mapping should be done according to GRANT PROXY privilege definition.",
    "max": null,
@@ -1111,7 +1111,7 @@
   },
   "console": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Write error output on screen; don't remove the console window on windows.",
    "option_only": true,
@@ -1136,7 +1136,7 @@
   },
   "create_admin_listener_thread": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use a dedicated thread for listening incoming connections on admin interface",
    "max": null,
@@ -1154,7 +1154,7 @@
   },
   "daemonize": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Run mysqld as sysv daemon",
    "option_only": true,
@@ -1292,7 +1292,7 @@
   },
   "disconnect_on_expired_password": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Give clients that don't signal password expiration support execution time error(s) instead of connection error (Defaults to on; use --skip-disconnect-on-expired-password to disable.)",
    "max": null,
@@ -1319,7 +1319,7 @@
   },
   "encrypt_tmp_files": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Encrypt temporary files (created for filesort, Group Replication, etc)",
    "max": null,
@@ -1328,7 +1328,7 @@
   },
   "end_markers_in_json": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "In JSON output (\"EXPLAIN FORMAT=JSON\" and optimizer trace), if variable is set to 1, repeats the structure's key (if it has one) near the closing bracket",
    "max": null,
@@ -1337,7 +1337,7 @@
   },
   "enforce_gtid_consistency": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Prevents execution of statements that would be impossible to log in a transactionally safe manner. Currently, the disallowed statements include CREATE TEMPORARY TABLE inside transactions, all updates to non-transactional tables, and CREATE TABLE ... SELECT.",
    "max": null,
@@ -1373,7 +1373,7 @@
   },
   "expand_fast_index_creation": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable/disable improvements to the InnoDB fast index creation functionality. Has no effect when fast index creation is disabled with the fast-index-creation option",
    "max": null,
@@ -1402,7 +1402,7 @@
   },
   "explicit_defaults_for_timestamp": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "deprecated": "Marked deprecated in the server option help text.",
    "desc": "This option causes CREATE TABLE to create all TIMESTAMP columns as NULL with DEFAULT NULL attribute, Without this option, TIMESTAMP columns are NOT NULL and have implicit DEFAULT clauses. The old behavior is deprecated. The variable can only be set by users having the SUPER privilege. (Defaults to on; use --skip-explicit-defaults-for-timestamp to disable.)",
@@ -1412,7 +1412,7 @@
   },
   "external_locking": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use system (external) locking (disabled by default). With this option enabled you can run myisamchk to test (not repair) tables while the MySQL server is running. Disable with --skip-external-locking.",
    "option_only": true,
@@ -1428,7 +1428,7 @@
   },
   "flush": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Flush MyISAM tables to disk between SQL commands",
    "max": null,
@@ -1491,7 +1491,7 @@
   },
   "ft_query_extra_word_chars": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "If enabled, all non-whitespace characters are considered word symbols for full text search queries",
    "max": null,
@@ -1509,7 +1509,7 @@
   },
   "gdb": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Set up signals usable for debugging.",
    "option_only": true,
@@ -1517,7 +1517,7 @@
   },
   "general_log": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log connections and queries to a table or log file. Defaults to logging to a file hostname.log, or if --log-output=TABLE is used, to a table mysql.general_log.",
    "max": null,
@@ -1553,7 +1553,7 @@
   },
   "global_connection_memory_tracking": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable updating the global memory counter and checking the global connection memory limit exceeding",
    "max": null,
@@ -1821,7 +1821,7 @@
   },
   "initialize": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Create the default database and exit. Create a super user with a random expired password and store it into the log.",
    "option_only": true,
@@ -1829,7 +1829,7 @@
   },
   "initialize_insecure": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Create the default database and exit. Create a super user with empty password.",
    "option_only": true,
@@ -1837,7 +1837,7 @@
   },
   "innodb_adaptive_flushing": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Attempt flushing dirty pages to avoid IO bursts at checkpoints. (Defaults to on; use --skip-innodb-adaptive-flushing to disable.)",
    "max": null,
@@ -1855,7 +1855,7 @@
   },
   "innodb_adaptive_hash_index": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable InnoDB adaptive hash index (enabled by default). Disable with --skip-innodb-adaptive-hash-index. (Defaults to on; use --skip-innodb-adaptive-hash-index to disable.)",
    "max": null,
@@ -1891,7 +1891,7 @@
   },
   "innodb_api_disable_rowlock": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Disable row lock when direct access InnoDB through InnoDB APIs",
    "max": null,
@@ -1900,7 +1900,7 @@
   },
   "innodb_api_enable_binlog": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable binlog for applications direct access InnoDB through InnoDB APIs",
    "max": null,
@@ -1909,7 +1909,7 @@
   },
   "innodb_api_enable_mdl": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable MDL for applications direct access InnoDB through InnoDB APIs",
    "max": null,
@@ -1954,7 +1954,7 @@
   },
   "innodb_buffer_pool_dump_at_shutdown": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Dump the buffer pool into a file named @@innodb_buffer_pool_filename (Defaults to on; use --skip-innodb-buffer-pool-dump-at-shutdown to disable.)",
    "max": null,
@@ -1963,7 +1963,7 @@
   },
   "innodb_buffer_pool_dump_now": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Trigger an immediate dump of the buffer pool into a file named @@innodb_buffer_pool_filename",
    "max": null,
@@ -1990,7 +1990,7 @@
   },
   "innodb_buffer_pool_in_core_file": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "This option has no effect if @@core_file is OFF. If @@core_file is ON, and this option is OFF, then the core dump file will be generated only if it is possible to exclude buffer pool from it. As soon as it will be determined that such exclusion is impossible a warning will be emitted and @@core_file will be set to OFF to prevent generating a core dump. If this option is enabled (which is the default), then core dumping logic will not be affected. (Defaults to on; use --skip-innodb-buffer-pool-in-core-file to disable.)",
    "max": null,
@@ -2008,7 +2008,7 @@
   },
   "innodb_buffer_pool_load_abort": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Abort a currently running load of the buffer pool",
    "max": null,
@@ -2017,7 +2017,7 @@
   },
   "innodb_buffer_pool_load_at_startup": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Load the buffer pool from a file named @@innodb_buffer_pool_filename (Defaults to on; use --skip-innodb-buffer-pool-load-at-startup to disable.)",
    "max": null,
@@ -2026,7 +2026,7 @@
   },
   "innodb_buffer_pool_load_now": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Trigger an immediate load of the buffer pool from a file named @@innodb_buffer_pool_filename",
    "max": null,
@@ -2080,7 +2080,7 @@
   },
   "innodb_cmp_per_index_enabled": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable INFORMATION_SCHEMA.innodb_cmp_per_index, may have negative impact on performance (off by default)",
    "max": null,
@@ -2197,7 +2197,7 @@
   },
   "innodb_deadlock_detect": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable/disable InnoDB deadlock detector (default ON). if set to OFF, deadlock detection is skipped, and we rely on innodb_lock_wait_timeout in case of deadlock. (Defaults to on; use --skip-innodb-deadlock-detect to disable.)",
    "max": null,
@@ -2206,7 +2206,7 @@
   },
   "innodb_dedicated_server": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Automatically scale innodb_buffer_pool_size and innodb_redo_log_capacity based on system memory. Also set innodb_flush_method=O_DIRECT_NO_FSYNC, if supported",
    "max": null,
@@ -2233,7 +2233,7 @@
   },
   "innodb_disable_sort_file_cache": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Whether to disable OS system file cache for sort I/O",
    "max": null,
@@ -2296,7 +2296,7 @@
   },
   "innodb_encrypt_online_alter_logs": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Encrypt online alter logs.",
    "max": null,
@@ -2305,7 +2305,7 @@
   },
   "innodb_extend_and_initialize": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Initialize the allocated space by writing zeros (enabled by default). (Defaults to on; use --skip-innodb-extend-and-initialize to disable.)",
    "max": null,
@@ -2323,7 +2323,7 @@
   },
   "innodb_file_per_table": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Stores each InnoDB table to an .ibd file in the database dir. (Defaults to on; use --skip-innodb-file-per-table to disable.)",
    "max": null,
@@ -2377,7 +2377,7 @@
   },
   "innodb_flush_sync": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Allow IO bursts at the checkpoints ignoring io_capacity setting. (Defaults to on; use --skip-innodb-flush-sync to disable.)",
    "max": null,
@@ -2404,7 +2404,7 @@
   },
   "innodb_force_load_corrupted": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Force InnoDB to load metadata of corrupted table.",
    "max": null,
@@ -2449,7 +2449,7 @@
   },
   "innodb_ft_enable_diag_print": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Whether to enable additional FTS diagnostic printout",
    "max": null,
@@ -2458,7 +2458,7 @@
   },
   "innodb_ft_enable_stopword": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Create FTS index with stopword. (Defaults to on; use --skip-innodb-ft-enable-stopword to disable.)",
    "max": null,
@@ -2467,7 +2467,7 @@
   },
   "innodb_ft_ignore_stopwords": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Instruct FTS to ignore stopwords.",
    "max": null,
@@ -2593,7 +2593,7 @@
   },
   "innodb_log_checksums": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Whether to compute and require checksums for InnoDB redo log blocks (Defaults to on; use --skip-innodb-log-checksums to disable.)",
    "max": null,
@@ -2602,7 +2602,7 @@
   },
   "innodb_log_compressed_pages": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enables/disables the logging of entire compressed page images. InnoDB logs the compressed pages to prevent corruption if the zlib compression algorithm changes. When turned OFF, InnoDB will assume that the zlib compression algorithm doesn't change. (Defaults to on; use --skip-innodb-log-compressed-pages to disable.)",
    "max": null,
@@ -2676,7 +2676,7 @@
   },
   "innodb_log_writer_threads": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Whether the log writer threads should be activated (ON), or write/flush of the redo log should be done by each thread individually (OFF). (Defaults to on; use --skip-innodb-log-writer-threads to disable.)",
    "max": null,
@@ -2775,7 +2775,7 @@
   },
   "innodb_numa_interleave": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use NUMA interleave memory policy to allocate InnoDB buffer pool.",
    "max": null,
@@ -2820,7 +2820,7 @@
   },
   "innodb_optimize_fulltext_only": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Only optimize the Fulltext index of the table",
    "max": null,
@@ -2847,7 +2847,7 @@
   },
   "innodb_parallel_dblwr_encrypt": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "Marked deprecated in the server option help text.",
    "desc": "Deprecated Percona-specific variable that was used to enable or disable encryption of parallel doublewrite buffer file and has no effect now.",
@@ -2876,7 +2876,7 @@
   },
   "innodb_print_all_deadlocks": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Print all deadlocks to MySQL error log (off by default)",
    "max": null,
@@ -2885,7 +2885,7 @@
   },
   "innodb_print_ddl_logs": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Print all DDl logs to MySQL error log (off by default)",
    "max": null,
@@ -2894,7 +2894,7 @@
   },
   "innodb_print_lock_wait_timeout_info": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Print lock wait timeout info to MySQL error log (off by default)",
    "max": null,
@@ -2930,7 +2930,7 @@
   },
   "innodb_random_read_ahead": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Whether to use read ahead for random access within an extent.",
    "max": null,
@@ -2957,7 +2957,7 @@
   },
   "innodb_read_only": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Start InnoDB in read only mode (off by default)",
    "max": null,
@@ -2993,7 +2993,7 @@
   },
   "innodb_redo_log_encrypt": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable or disable Encryption of REDO tablespace.",
    "max": null,
@@ -3011,7 +3011,7 @@
   },
   "innodb_rollback_on_timeout": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Roll back the complete transaction on lock wait timeout, for 4.x compatibility (disabled by default)",
    "max": null,
@@ -3074,7 +3074,7 @@
   },
   "innodb_stats_auto_recalc": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "InnoDB automatic recalculation of persistent statistics enabled for all tables unless overridden at table level (automatic recalculation is only done when InnoDB decides that the table has changed too much and needs a new statistics) (Defaults to on; use --skip-innodb-stats-auto-recalc to disable.)",
    "max": null,
@@ -3083,7 +3083,7 @@
   },
   "innodb_stats_include_delete_marked": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Include delete marked records when calculating persistent statistics",
    "max": null,
@@ -3101,7 +3101,7 @@
   },
   "innodb_stats_on_metadata": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable statistics gathering for metadata commands such as SHOW TABLE STATUS for tables that use transient statistics (off by default)",
    "max": null,
@@ -3110,7 +3110,7 @@
   },
   "innodb_stats_persistent": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "InnoDB persistent statistics enabled for all tables unless overridden at table level (Defaults to on; use --skip-innodb-stats-persistent to disable.)",
    "max": null,
@@ -3137,7 +3137,7 @@
   },
   "innodb_status_file": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable SHOW ENGINE INNODB STATUS output in the innodb_status.<pid> file",
    "option_only": true,
@@ -3145,7 +3145,7 @@
   },
   "innodb_status_output": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable InnoDB monitor output to the error log.",
    "max": null,
@@ -3154,7 +3154,7 @@
   },
   "innodb_status_output_locks": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable InnoDB lock monitor output to the error log. Requires innodb_status_output=ON.",
    "max": null,
@@ -3163,7 +3163,7 @@
   },
   "innodb_strict_mode": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Use strict mode when evaluating create options. (Defaults to on; use --skip-innodb-strict-mode to disable.)",
    "max": null,
@@ -3190,7 +3190,7 @@
   },
   "innodb_sys_tablespace_encrypt": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable this option at bootstrap to encrypt system tablespace.",
    "max": null,
@@ -3199,7 +3199,7 @@
   },
   "innodb_table_locks": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable InnoDB locking in LOCK TABLES (Defaults to on; use --skip-innodb-table-locks to disable.)",
    "max": null,
@@ -3217,7 +3217,7 @@
   },
   "innodb_temp_tablespace_encrypt": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable or disable encryption of temporary tablespace.",
    "max": null,
@@ -3271,7 +3271,7 @@
   },
   "innodb_undo_log_encrypt": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable or disable Encrypt of UNDO tablespace.",
    "max": null,
@@ -3280,7 +3280,7 @@
   },
   "innodb_undo_log_truncate": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable or Disable Truncate of UNDO tablespace. (Defaults to on; use --skip-innodb-undo-log-truncate to disable.)",
    "max": null,
@@ -3299,7 +3299,7 @@
   },
   "innodb_use_fdatasync": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use fdatasync() instead of the default fsync().",
    "max": null,
@@ -3308,7 +3308,7 @@
   },
   "innodb_use_native_aio": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Use native AIO if supported on this platform. (Defaults to on; use --skip-innodb-use-native-aio to disable.)",
    "max": null,
@@ -3317,7 +3317,7 @@
   },
   "innodb_validate_tablespace_paths": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable validation of tablespace paths against the DD. (enabled by default). Disable with --skip-innodb-validate-tablespace-paths. (Defaults to on; use --skip-innodb-validate-tablespace-paths to disable.)",
    "max": null,
@@ -3371,7 +3371,7 @@
   },
   "jemalloc_profiling": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable jemalloc profilingStart MySQL with MALLOC_CONF set to 'prof:true' for this feature to workAlso Jemalloc should be compiled with profiling enabled",
    "max": null,
@@ -3389,7 +3389,7 @@
   },
   "keep_files_on_create": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Don't overwrite stale .MYD and .MYI even if no directory is specified",
    "max": null,
@@ -3474,7 +3474,7 @@
   },
   "keyring_migration_to_component": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Migrate from keyring plugin to keyring component.",
    "option_only": true,
@@ -3535,7 +3535,7 @@
   },
   "large_pages": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable support for large pages",
    "max": null,
@@ -3580,7 +3580,7 @@
   },
   "local_infile": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable LOAD DATA LOCAL INFILE",
    "max": null,
@@ -3634,7 +3634,7 @@
   },
   "log_bin_trust_function_creators": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "If set to FALSE (the default), then when --log-bin is used, creation of a stored function (or trigger) is allowed only to users having the SUPER privilege and only if this stored function (trigger) may not break binary logging. Note that if ALL connections to this server ALWAYS use row-based binary logging, the security issues do not exist and the binary logging cannot break, so you can safely set this to TRUE",
    "max": null,
@@ -3643,7 +3643,7 @@
   },
   "log_bin_use_v1_row_events": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@log_bin_use_v1_row_events' is deprecated and will be removed in a future release.",
    "desc": "If equal to 1 then version 1 row events are written to a row based binary log.  If equal to 0, then the latest version of events are written.  This option is useful during some upgrades.",
@@ -3706,7 +3706,7 @@
   },
   "log_queries_not_using_indexes": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log queries that are executed without benefit of any index to the slow log if it is open",
    "max": null,
@@ -3724,7 +3724,7 @@
   },
   "log_raw": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log to general log before any rewriting of the query. For use in debugging, not production as sensitive information may be logged.",
    "max": null,
@@ -3733,7 +3733,7 @@
   },
   "log_replica_updates": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "If enabled, the replication applier threads will write to this server's binary log. (Defaults to on; use --skip-log-replica-updates to disable.)",
    "max": null,
@@ -3742,7 +3742,7 @@
   },
   "log_short_format": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Don't log extra information to update and slow-query logs.",
    "option_only": true,
@@ -3750,7 +3750,7 @@
   },
   "log_slave_updates": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "deprecated": "'@@log_slave_updates' is deprecated and will be removed in a future release. Please use log_replica_updates instead.",
    "desc": "This option is deprecated. Use log_replica_updates instead. (Defaults to on; use --skip-log-slave-updates to disable.)",
@@ -3761,7 +3761,7 @@
   },
   "log_slow_admin_statements": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log slow OPTIMIZE, ANALYZE, ALTER and other administrative statements to the slow log if it is open.",
    "max": null,
@@ -3770,7 +3770,7 @@
   },
   "log_slow_extra": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Print more attributes to the slow query log file. Has no effect on logging to table.",
    "max": null,
@@ -3806,7 +3806,7 @@
   },
   "log_slow_replica_statements": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log slow statements executed by the replication applier threads to the slow log if it is open.",
    "max": null,
@@ -3815,7 +3815,7 @@
   },
   "log_slow_slave_statements": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@log_slow_slave_statements' is deprecated and will be removed in a future release. Please use log_slow_replica_statements instead.",
    "desc": "This option is deprecated. Use log_slow_replica_statements instead.",
@@ -3844,7 +3844,7 @@
   },
   "log_statements_unsafe_for_binlog": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Log statements considered unsafe when using statement based binary logging. (Defaults to on; use --skip-log-statements-unsafe-for-binlog to disable.)",
    "max": null,
@@ -3896,7 +3896,7 @@
   },
   "low_priority_updates": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "INSERT/DELETE/UPDATE has lower priority than selects",
    "max": null,
@@ -3960,7 +3960,7 @@
   },
   "master_verify_checksum": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@master_verify_checksum' is deprecated and will be removed in a future release. Please use source_verify_checksum instead.",
    "desc": "This option is deprecated. Use source_verify_checksum instead.",
@@ -4198,7 +4198,7 @@
   },
   "memlock": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Lock mysqld in memory.",
    "option_only": true,
@@ -4277,7 +4277,7 @@
   },
   "myisam_use_mmap": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use memory mapping for reading and writing MyISAM tables",
    "max": null,
@@ -4286,7 +4286,7 @@
   },
   "mysql_native_password_proxy_users": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "If set to FALSE (the default), then the mysql_native_password plugin will not signal for authenticated users to be checked for mapping to proxy users.  When set to TRUE, the plugin will flag associated authenticated accounts to be mapped to proxy users when the server option check_proxy_users is enabled.",
    "max": null,
@@ -4365,7 +4365,7 @@
   },
   "mysqlx_enable_hello_notice": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Hello notice is a X Protocol message send by the server after connection establishment, using this variable it can be disabled (Defaults to on; use --skip-mysqlx-enable-hello-notice to disable.)",
    "max": null,
@@ -4572,7 +4572,7 @@
   },
   "ndb_allow_copying_alter_table": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Specifies if implicit copying alter table is allowed. Can be overridden by using ALGORITHM=COPY in the alter table command. (Defaults to on; use --skip-ndb-allow-copying-alter-table to disable.)",
    "option_only": true,
@@ -4580,7 +4580,7 @@
   },
   "ndb_applier_allow_skip_epoch": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Should replication applier be allowed to skip epochs",
    "option_only": true,
@@ -4628,7 +4628,7 @@
   },
   "ndb_clear_apply_status": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Whether RESET REPLICA will clear all entries in ndb_apply_status (Defaults to on; use --skip-ndb-clear-apply-status to disable.)",
    "option_only": true,
@@ -4716,7 +4716,7 @@
   },
   "ndb_force_send": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Force send of buffers to ndb immediately without waiting for other threads. (Defaults to on; use --skip-ndb-force-send to disable.)",
    "option_only": true,
@@ -4724,7 +4724,7 @@
   },
   "ndb_fully_replicated": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Create tables that are fully replicated by default. This enables reading from any data node when using ReadCommitted. This is great for read scalability but hampers write scalability",
    "option_only": true,
@@ -4732,7 +4732,7 @@
   },
   "ndb_index_stat_enable": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Use ndb index statistics in query optimization. (Defaults to on; use --skip-ndb-index-stat-enable to disable.)",
    "option_only": true,
@@ -4748,7 +4748,7 @@
   },
   "ndb_join_pushdown": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable pushing down of join to datanodes (Defaults to on; use --skip-ndb-join-pushdown to disable.)",
    "option_only": true,
@@ -4756,7 +4756,7 @@
   },
   "ndb_log_apply_status": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log ndb_apply_status updates from Master in the Binlog",
    "option_only": true,
@@ -4764,7 +4764,7 @@
   },
   "ndb_log_bin": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log ndb tables in the binary log. Option only has meaning if the binary log has been turned on for the server.",
    "option_only": true,
@@ -4772,7 +4772,7 @@
   },
   "ndb_log_binlog_index": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Insert mapping between epochs and binlog positions into the ndb_binlog_index table. (Defaults to on; use --skip-ndb-log-binlog-index to disable.)",
    "option_only": true,
@@ -4780,7 +4780,7 @@
   },
   "ndb_log_empty_epochs": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "",
    "option_only": true,
@@ -4788,7 +4788,7 @@
   },
   "ndb_log_empty_update": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Normally empty updates are filtered away before they are logged. However, for read tracking in conflict resolution a hidden pesudo attribute is set which will result in an empty update along with special flags set. For this to work empty updates have to be allowed.",
    "option_only": true,
@@ -4796,7 +4796,7 @@
   },
   "ndb_log_exclusive_reads": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log primary key reads with exclusive locks to allow conflict resolution based on read conflicts",
    "option_only": true,
@@ -4804,7 +4804,7 @@
   },
   "ndb_log_fail_terminate": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Terminate mysqld if complete logging of all found row events is not possible",
    "option_only": true,
@@ -4812,7 +4812,7 @@
   },
   "ndb_log_orig": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log originating server id and epoch in ndb_binlog_index. Each epoch may in this case have multiple rows in ndb_binlog_index, one for each originating epoch.",
    "option_only": true,
@@ -4820,7 +4820,7 @@
   },
   "ndb_log_transaction_compression": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Compress the Ndb Binlog",
    "option_only": true,
@@ -4836,7 +4836,7 @@
   },
   "ndb_log_transaction_dependency": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable transaction dependency extraction for NDB changes written to the binlog.",
    "option_only": true,
@@ -4844,7 +4844,7 @@
   },
   "ndb_log_transaction_id": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log Ndb transaction identities per row in the Binlog",
    "option_only": true,
@@ -4852,7 +4852,7 @@
   },
   "ndb_log_update_as_write": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "For efficiency log only after image as a write event. Ignore before image. This may cause compatibility problems if replicating to other storage engines than ndbcluster. (Defaults to on; use --skip-ndb-log-update-as-write to disable.)",
    "option_only": true,
@@ -4860,7 +4860,7 @@
   },
   "ndb_log_update_minimal": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "For efficiency, log updates in a minimal formatLog only the primary key value(s) in the before image. Log only the changed columns in the after image. This may cause compatibility problems if replicating to other storage engines than ndbcluster.",
    "option_only": true,
@@ -4868,7 +4868,7 @@
   },
   "ndb_log_updated_only": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "For efficiency log only updated columns. Columns are considered as \"updated\" even if they are updated with the same value. This may cause compatibility problems if replicating to other storage engines than ndbcluster. (Defaults to on; use --skip-ndb-log-updated-only to disable.)",
    "option_only": true,
@@ -4876,7 +4876,7 @@
   },
   "ndb_metadata_check": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable the automatic detection of NDB metadata changes to be synchronized with the DD (Defaults to on; use --skip-ndb-metadata-check to disable.)",
    "option_only": true,
@@ -4892,7 +4892,7 @@
   },
   "ndb_metadata_sync": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Triggers immediate synchronization of all changes between NDB Dictionary and MySQL server. Setting this option results in the values of ndb_metadata_check and ndb_metadata_check_interval being ignored. Automatically resets to false when the synchronization has completed",
    "option_only": true,
@@ -4932,7 +4932,7 @@
   },
   "ndb_read_backup": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Create tables with Read Backup flag set. Enables those tables to be read from backup replicas as well as from primary replicas. Delays commit acknowledge of write transactions to accomplish this. (Defaults to on; use --skip-ndb-read-backup to disable.)",
    "option_only": true,
@@ -5004,7 +5004,7 @@
   },
   "ndb_schema_dist_upgrade_allowed": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Allow schema distribution table upgrade when connecting to NDB. Use this variable to defer this change until all MySQL Servers connected to the cluster have been upgrade to same version. NOTE! The schema distribution functionality might be slightly degraded until the change has been performed. (Defaults to on; use --skip-ndb-schema-dist-upgrade-allowed to disable.)",
    "option_only": true,
@@ -5012,7 +5012,7 @@
   },
   "ndb_show_foreign_key_mock_tables": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Show the mock tables which is used to support foreign_key_checks= 0. Extra info warnings are shown when creating and dropping the tables. The real table name is show in SHOW CREATE TABLE",
    "option_only": true,
@@ -5029,7 +5029,7 @@
   },
   "ndb_table_no_logging": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "",
    "option_only": true,
@@ -5037,7 +5037,7 @@
   },
   "ndb_table_temporary": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "",
    "option_only": true,
@@ -5053,7 +5053,7 @@
   },
   "ndb_use_copying_alter_table": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Force ndbcluster to always copy tables at alter table (should only be used if online alter table fails).",
    "option_only": true,
@@ -5061,7 +5061,7 @@
   },
   "ndb_use_exact_count": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use exact records count during query planning and for fast select count(*), disable for faster queries.",
    "option_only": true,
@@ -5069,7 +5069,7 @@
   },
   "ndb_use_transactions": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Use transactions for large inserts, if enabled then large inserts will be split into several smaller transactions (Defaults to on; use --skip-ndb-use-transactions to disable.)",
    "option_only": true,
@@ -5125,7 +5125,7 @@
   },
   "ndbinfo_show_hidden": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Control if tables should be visible or not",
    "option_only": true,
@@ -5178,7 +5178,7 @@
   },
   "new": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use very new possible \"unsafe\" functions",
    "max": null,
@@ -5204,7 +5204,7 @@
   },
   "no_dd_upgrade": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "Marked deprecated in the server option help text.",
    "desc": "Abort restart if automatic upgrade or downgrade of the data dictionary is needed. Deprecated option. Use --upgrade=NONE instead.",
@@ -5213,7 +5213,7 @@
   },
   "offline_mode": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Make the server into offline mode",
    "max": null,
@@ -5222,7 +5222,7 @@
   },
   "old": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use compatible behavior",
    "max": null,
@@ -5231,7 +5231,7 @@
   },
   "old_alter_table": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use old, non-optimized alter table",
    "max": null,
@@ -5240,7 +5240,7 @@
   },
   "old_style_user_limits": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "Marked deprecated in the server option help text.",
    "desc": "Enable old-style user limits (before 5.0.3, user resources were counted for each user + host vs. per account). This option is deprecated and will be removed in a future version.",
@@ -5348,7 +5348,7 @@
   },
   "partial_revokes": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Access of database objects can be restricted, even if user has global privileges granted.",
    "max": null,
@@ -5366,7 +5366,7 @@
   },
   "password_require_current": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Current password is needed to be specified in order to change it",
    "max": null,
@@ -5384,7 +5384,7 @@
   },
   "performance_schema": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable the performance schema. (Defaults to on; use --skip-performance-schema to disable.)",
    "max": null,
@@ -5402,7 +5402,7 @@
   },
   "performance_schema_consumer_events_stages_current": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_stages_current consumer.",
    "option_only": true,
@@ -5410,7 +5410,7 @@
   },
   "performance_schema_consumer_events_stages_history": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_stages_history consumer.",
    "option_only": true,
@@ -5418,7 +5418,7 @@
   },
   "performance_schema_consumer_events_stages_history_long": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_stages_history_long consumer.",
    "option_only": true,
@@ -5426,7 +5426,7 @@
   },
   "performance_schema_consumer_events_statements_cpu": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_statements_cpu consumer.",
    "option_only": true,
@@ -5434,7 +5434,7 @@
   },
   "performance_schema_consumer_events_statements_current": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Default startup value for the events_statements_current consumer. (Defaults to on; use --skip-performance-schema-consumer-events-statements-current to disable.)",
    "option_only": true,
@@ -5442,7 +5442,7 @@
   },
   "performance_schema_consumer_events_statements_history": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Default startup value for the events_statements_history consumer. (Defaults to on; use --skip-performance-schema-consumer-events-statements-history to disable.)",
    "option_only": true,
@@ -5450,7 +5450,7 @@
   },
   "performance_schema_consumer_events_statements_history_long": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_statements_history_long consumer.",
    "option_only": true,
@@ -5458,7 +5458,7 @@
   },
   "performance_schema_consumer_events_transactions_current": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Default startup value for the events_transactions_current consumer. (Defaults to on; use --skip-performance-schema-consumer-events-transactions-current to disable.)",
    "option_only": true,
@@ -5466,7 +5466,7 @@
   },
   "performance_schema_consumer_events_transactions_history": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Default startup value for the events_transactions_history consumer. (Defaults to on; use --skip-performance-schema-consumer-events-transactions-history to disable.)",
    "option_only": true,
@@ -5474,7 +5474,7 @@
   },
   "performance_schema_consumer_events_transactions_history_long": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_transactions_history_long consumer.",
    "option_only": true,
@@ -5482,7 +5482,7 @@
   },
   "performance_schema_consumer_events_waits_current": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_waits_current consumer.",
    "option_only": true,
@@ -5490,7 +5490,7 @@
   },
   "performance_schema_consumer_events_waits_history": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_waits_history consumer.",
    "option_only": true,
@@ -5498,7 +5498,7 @@
   },
   "performance_schema_consumer_events_waits_history_long": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value for the events_waits_history_long consumer.",
    "option_only": true,
@@ -5506,7 +5506,7 @@
   },
   "performance_schema_consumer_global_instrumentation": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Default startup value for the global_instrumentation consumer. (Defaults to on; use --skip-performance-schema-consumer-global-instrumentation to disable.)",
    "option_only": true,
@@ -5514,7 +5514,7 @@
   },
   "performance_schema_consumer_statements_digest": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Default startup value for the statements_digest consumer. (Defaults to on; use --skip-performance-schema-consumer-statements-digest to disable.)",
    "option_only": true,
@@ -5522,7 +5522,7 @@
   },
   "performance_schema_consumer_thread_instrumentation": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Default startup value for the thread_instrumentation consumer. (Defaults to on; use --skip-performance-schema-consumer-thread-instrumentation to disable.)",
    "option_only": true,
@@ -5899,7 +5899,7 @@
   },
   "performance_schema_show_processlist": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default startup value to enable SHOW PROCESSLIST in the performance schema.",
    "max": null,
@@ -5926,7 +5926,7 @@
   },
   "persist_sensitive_variables_in_plaintext": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "If set to FALSE, server will refuse to persist SENSITIVE variables in plaintext and refuse to start if encrypted part of persited file cannot be processed. (Defaults to on; use --skip-persist-sensitive-variables-in-plaintext to disable.)",
    "max": null,
@@ -5935,7 +5935,7 @@
   },
   "persisted_globals_load": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "When this option is enabled, config file mysqld-auto.cnf is read and applied to server, else this file is ignored even if present. (Defaults to on; use --skip-persisted-globals-load to disable.)",
    "max": null,
@@ -5988,7 +5988,7 @@
   },
   "print_identified_with_as_hex": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "SHOW CREATE USER will print the AS clause as HEX if it contains non-prinable characters",
    "max": null,
@@ -6099,7 +6099,7 @@
   },
   "read_only": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Make all non-temporary tables read-only, with the exception for replication applier threads and users with the SUPER privilege.",
    "max": null,
@@ -6182,7 +6182,7 @@
   },
   "relay_log_purge": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "if disabled - do not purge relay logs. if enabled - purge them as soon as they are no more needed (Defaults to on; use --skip-relay-log-purge to disable.)",
    "max": null,
@@ -6191,7 +6191,7 @@
   },
   "relay_log_recovery": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "If enabled, existing relay logs will be skipped by the replication threads. The receiver will start a new relay log and the applier will start reading from the beginning of that file. The receiver's position relative to the source will be reset to the applier's position relative to the source; the receiver uses this in case SOURCE_AUTO_POSITION=0.",
    "max": null,
@@ -6209,7 +6209,7 @@
   },
   "replica_allow_batching": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Allow this replica to batch requests when using the NDB storage engine. (Defaults to on; use --skip-replica-allow-batching to disable.)",
    "max": null,
@@ -6236,7 +6236,7 @@
   },
   "replica_compressed_protocol": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Use compression in the source/replica protocol.",
    "max": null,
@@ -6318,7 +6318,7 @@
   },
   "replica_preserve_commit_order": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Force replication worker threads to commit in the same order as on the source. Enabled by default (Defaults to on; use --skip-replica-preserve-commit-order to disable.)",
    "max": null,
@@ -6336,7 +6336,7 @@
   },
   "replica_sql_verify_checksum": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Force checksum verification of replication events after reading them from relay log. Note: The replica always verifies checksums for events received from the network, if the event has a checksum at all, before it writes the event to the relay log. Enabled by default. (Defaults to on; use --skip-replica-sql-verify-checksum to disable.)",
    "max": null,
@@ -6363,7 +6363,7 @@
   },
   "replicate_same_server_id": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "In replication, if set to 1, do not skip events having our server id. Default value is 0 (to break infinite loops in circular replication). Can't be set to 1 if --log-replica-updates is used.",
    "option_only": true,
@@ -6371,7 +6371,7 @@
   },
   "replication_optimize_for_static_plugin_config": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Optional flag that blocks plugin install/uninstall and allows skipping the acquisition of the lock to read from the plugin list and the usage of read-optimized spin-locks. Use only when plugin hook callback needs optimization (a lot of semi-sync replicas, for instance).",
    "max": null,
@@ -6380,7 +6380,7 @@
   },
   "replication_sender_observe_commit_only": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Optional flag that allows for only calling back observer hooks at commit.",
    "max": null,
@@ -6425,7 +6425,7 @@
   },
   "require_secure_transport": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "When this option is enabled, connections attempted using insecure transport will be rejected.  Secure transports are SSL/TLS, Unix socket or Shared Memory (on Windows).",
    "max": null,
@@ -6463,7 +6463,7 @@
   },
   "safe_user_create": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Don't allow new user creation by the user who has no write privileges to the mysql.user table.",
    "option_only": true,
@@ -6516,7 +6516,7 @@
   },
   "select_into_disk_sync": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Synchronize flushed buffer with disk for SELECT INTO OUTFILE/DUMPFILE.",
    "max": null,
@@ -6570,7 +6570,7 @@
   },
   "session_track_schema": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Track changes to the 'default schema'. (Defaults to on; use --skip-session-track-schema to disable.)",
    "max": null,
@@ -6579,7 +6579,7 @@
   },
   "session_track_state_change": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Track changes to the 'session state'.",
    "max": null,
@@ -6606,7 +6606,7 @@
   },
   "sha256_password_auto_generate_rsa_keys": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Auto generate RSA keys at server startup if corresponding system variables are not specified and key files are not present at the default location. (Defaults to on; use --skip-sha256-password-auto-generate-rsa-keys to disable.)",
    "max": null,
@@ -6624,7 +6624,7 @@
   },
   "sha256_password_proxy_users": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "If set to FALSE (the default), then the sha256_password authentication plugin will not signal for authenticated users to be checked for mapping to proxy users.  When set to TRUE, the plugin will flag associated authenticated accounts to be mapped to proxy users when the server option check_proxy_users is enabled.",
    "max": null,
@@ -6642,7 +6642,7 @@
   },
   "show_create_table_verbosity": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "When this option is enabled, it increases the verbosity of 'SHOW CREATE TABLE'.",
    "max": null,
@@ -6651,7 +6651,7 @@
   },
   "show_gipk_in_create_table_and_information_schema": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "When set, if a primary key is generated for a table then SHOW commands and INFORMATION_SCHEMA tables shows generated invisible primary key definition. (Defaults to on; use --skip-show-gipk-in-create-table-and-information-schema to disable.)",
    "max": null,
@@ -6660,7 +6660,7 @@
   },
   "show_old_temporals": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@show_old_temporals' is deprecated and will be removed in a future release.",
    "desc": "When this option is enabled, the pre-5.6.4 temporal types will be marked in the 'SHOW CREATE TABLE' and 'INFORMATION_SCHEMA.COLUMNS' table as a comment in COLUMN_TYPE field. This variable is deprecated and will be removed in a future release.",
@@ -6670,7 +6670,7 @@
   },
   "show_replica_auth_info": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Include user and password in SHOW REPLICAS statements.",
    "option_only": true,
@@ -6678,7 +6678,7 @@
   },
   "show_slave_auth_info": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "Marked deprecated in the server option help text.",
    "desc": "This option is deprecated and will be removed in a future version. Use show-replica-auth-info instead.",
@@ -6696,7 +6696,7 @@
   },
   "skip_grant_tables": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Start without grant tables. This gives all users FULL ACCESS to all tables.",
    "option_only": true,
@@ -6704,7 +6704,7 @@
   },
   "skip_name_resolve": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Don't resolve hostnames. All hostnames are IP's or 'localhost'.",
    "max": null,
@@ -6713,7 +6713,7 @@
   },
   "skip_networking": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Don't allow connection with TCP/IP",
    "max": null,
@@ -6722,7 +6722,7 @@
   },
   "skip_replica_start": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Do not start replication threads automatically when the server starts.",
    "max": null,
@@ -6731,7 +6731,7 @@
   },
   "skip_show_database": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Don't allow 'SHOW DATABASE' commands",
    "max": null,
@@ -6740,7 +6740,7 @@
   },
   "skip_slave_start": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@skip_slave_start' is deprecated and will be removed in a future release. Please use skip_replica_start instead.",
    "desc": "This option is deprecated. Use skip_replica_start instead.",
@@ -6751,7 +6751,7 @@
   },
   "slave_allow_batching": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "deprecated": "'@@slave_allow_batching' is deprecated and will be removed in a future release. Please use replica_allow_batching instead.",
    "desc": "This option is deprecated. Use replica_allow_batching instead. (Defaults to on; use --skip-slave-allow-batching to disable.)",
@@ -6784,7 +6784,7 @@
   },
   "slave_compressed_protocol": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "'@@slave_compressed_protocol' is deprecated and will be removed in a future release. Please use replica_compressed_protocol instead.",
    "desc": "This option is deprecated. Use replica_compressed_protocol instead.",
@@ -6872,7 +6872,7 @@
   },
   "slave_preserve_commit_order": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "deprecated": "'@@slave_preserve_commit_order' is deprecated and will be removed in a future release. Please use replica_preserve_commit_order instead.",
    "desc": "This option is deprecated. Use replica_preserve_commit_order instead. (Defaults to on; use --skip-slave-preserve-commit-order to disable.)",
@@ -6904,7 +6904,7 @@
   },
   "slave_sql_verify_checksum": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "deprecated": "'@@slave_sql_verify_checksum' is deprecated and will be removed in a future release. Please use replica_sql_verify_checksum instead.",
    "desc": "This option is deprecated. Use replica_sql_verify_checksum instead. (Defaults to on; use --skip-slave-sql-verify-checksum to disable.)",
@@ -6946,7 +6946,7 @@
   },
   "slow_query_log": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Log slow queries to a table or log file. Defaults logging to a file hostname-slow.log or a table mysql.slow_log if --log-output=TABLE is used. Must be enabled to activate other slow log options",
    "max": null,
@@ -7000,7 +7000,7 @@
   },
   "source_verify_checksum": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Force checksum verification of events in binary log before sending them to replicas or printing them in output of SHOW BINLOG EVENTS. Disabled by default.",
    "max": null,
@@ -7009,7 +7009,7 @@
   },
   "sporadic_binlog_dump_fail": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Option used by mysql-test for debugging and testing of replication.",
    "option_only": true,
@@ -7044,7 +7044,7 @@
   },
   "sql_generate_invisible_primary_key": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "When set, if a table is created without a primary key then server generates invisible auto-increment column as a primary key for the table.",
    "max": null,
@@ -7098,7 +7098,7 @@
   },
   "sql_require_primary_key": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "When set, tables must be created with a primary key, and an existing primary key cannot be removed with 'ALTER TABLE'. Attempts to do so will result in an error.",
    "max": null,
@@ -7145,7 +7145,7 @@
   },
   "ssl": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Enable SSL for connection (automatically enabled with other flags). (Defaults to on; use --skip-ssl to disable.)",
    "option_only": true,
@@ -7225,7 +7225,7 @@
   },
   "ssl_session_cache_mode": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Is TLS session cache enabled or not (Defaults to on; use --skip-ssl-session-cache-mode to disable.)",
    "max": null,
@@ -7261,7 +7261,7 @@
   },
   "super_large_pages": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Enable support for super large pages.",
    "option_only": true,
@@ -7269,7 +7269,7 @@
   },
   "super_read_only": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Make all non-temporary tables read-only, with the exception for replication applier threads.  Users with the SUPER privilege are affected, unlike read_only. Setting super_read_only to ON also sets read_only to ON.",
    "max": null,
@@ -7278,7 +7278,7 @@
   },
   "symbolic_links": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "deprecated": "Marked deprecated in the server option help text.",
    "desc": "Enable symbolic link support (deprecated and will be removed in a future release).",
@@ -7334,7 +7334,7 @@
   },
   "sysdate_is_now": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Non-default option to alias SYSDATE() to NOW() to make it safe-replicable. Since 5.0, SYSDATE() returns a `dynamic' value different for different invocations, even within the same statement.",
    "option_only": true,
@@ -7360,7 +7360,7 @@
   },
   "table_encryption_privilege_check": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Indicates if server enables privilege check when user tries to use non-default value for CREATE DATABASE or CREATE TABLESPACE or when user tries to do CREATE TABLE with ENCRYPTION option which deviates from per-database default.",
    "max": null,
@@ -7431,7 +7431,7 @@
   },
   "temptable_use_mmap": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "deprecated": "Marked deprecated in the server option help text.",
    "desc": "Use mmap files for temptables. This variable is deprecated and will be removed in a future release. (Defaults to on; use --skip-temptable-use-mmap to disable.)",
@@ -7550,7 +7550,7 @@
   },
   "thread_statistics": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Control TABLE_STATISTICS running, when userstat is enabled",
    "max": null,
@@ -7632,7 +7632,7 @@
   },
   "transaction_read_only": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Default transaction access mode. True if transactions are read-only.",
    "max": null,
@@ -7677,7 +7677,7 @@
   },
   "userstat": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Control USER_STATISTICS, CLIENT_STATISTICS, THREAD_STATISTICS, INDEX_STATISTICS and TABLE_STATISTICS running",
    "max": null,
@@ -7718,7 +7718,7 @@
   },
   "validate_config": {
    "cmdline_option": true,
-   "default": "FALSE",
+   "default": "OFF",
    "default_source": "help",
    "desc": "Validate the server configuration specified by the user.",
    "option_only": true,
@@ -7726,7 +7726,7 @@
   },
   "validate_user_plugins": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Turns on additional validation of authentication plugins assigned to user accounts. (Defaults to on; use --skip-validate-user-plugins to disable.)",
    "option_only": true,
@@ -7734,7 +7734,7 @@
   },
   "verbose": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "Used with --help option for detailed help.",
    "option_only": true,
@@ -7805,7 +7805,7 @@
   },
   "windowing_use_high_precision": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "For SQL window functions, determines whether to enable inversion optimization for moving window frames also for floating values. (Defaults to on; use --skip-windowing-use-high-precision to disable.)",
    "max": null,
@@ -7814,7 +7814,7 @@
   },
   "xa_detach_on_prepare": {
    "cmdline_option": true,
-   "default": "TRUE",
+   "default": "ON",
    "default_source": "help",
    "desc": "When set, XA transactions will be detached (AKA dissociated or disconnected) from connection as part of XA PREPARE. This means that the XA transaction can be committed/rolled back by any connection, even if the starting connection has not terminated, and the starting connection can start new transactions. As a side effect, temporary tables cannot be used inside XA transactions. When disabled, XA transactions are associated with the same connection until the session disconnects. ON is the only safe choice for replication. (Defaults to on; use --skip-xa-detach-on-prepare to disable.)",
    "max": null,
